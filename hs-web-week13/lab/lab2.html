@@ -38,12 +38,30 @@
   </div>
 
   <script>
-    /*
-    실습 2 · 응용
+    const form = document.getElementById("myForm");
+const input = document.querySelector('input[name="name"]');
+const list = document.getElementById("list");
 
-    문제: 입력칸과 버튼을 만들고, 입력한 글자를 목록에 추가하는 기능을 만드세요. 빈 값은 추가되지 않아야 하고, 추가한 뒤 입력칸은 비워야 합니다.
-    힌트: form의 submit에 preventDefault를 걸고, trim()으로 공백만 입력한 경우도 걸러 냅니다. 사용자 입력이니 textContent로 넣으세요.
-    꼭 들어가야 하는 것: preventDefault  .value  trim()  createElement  textContent  push
+let items = [];
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const value = input.value.trim();
+
+    if (value === "") {
+        return;
+    }
+
+    items.push(value);
+
+    const li = document.createElement("li");
+    li.textContent = value;
+
+    list.appendChild(li);
+
+    input.value = "";
+});
     */
     // 여기에 JavaScript를 작성하세요
   </script>
