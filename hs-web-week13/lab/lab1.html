@@ -38,14 +38,28 @@
   </div>
 
   <script>
-    /*
-    실습 1 · 기본
+    let count = 0;
 
-    문제: 카운터를 만드세요. +1, -1, 초기화 버튼 세 개를 두고 숫자를 화면에 표시합니다. 반드시 render() 함수로 그리는 곳을 하나로 모으세요.
-    힌트: 값(count)과 화면은 다른 것입니다. 값을 바꾼 뒤 render()를 불러야 화면이 바뀝니다.
-    꼭 들어가야 하는 것: let count  function render|const render  addEventListener  textContent  render()
-    */
-    // 여기에 JavaScript를 작성하세요
+function render() {
+    document.getElementById("count").textContent = count;
+}
+
+document.getElementById("plus").addEventListener("click", function() {
+    count++;
+    render();
+});
+
+document.getElementById("minus").addEventListener("click", function() {
+    count--;
+    render();
+});
+
+document.getElementById("reset").addEventListener("click", function() {
+    count = 0;
+    render();
+});
+
+render();
   </script>
 </body>
 </html>
